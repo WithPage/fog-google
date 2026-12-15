@@ -2,5 +2,16 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "github>clio/cfg-renovate"
+  ],
+  "timezone": "America/New_York",
+  "packageRules": [
+    {
+      "matchManagers": ["bundler", "gemspec"],
+      "matchFileNames": ["Gemfile", "fog-google.gemspec"],
+      "matchCurrentVersion": "!/^0\\./",
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "fog-google Ruby stable non-major dependencies",
+      "schedule": ["* * * * 1"]
+    }
   ]
 }
